@@ -1328,5 +1328,131 @@ window.EXTERNAL_QUESTIONS = [
         reason: `ക്രമീകരിച്ച 5 സംഖ്യകളുടെ നടുവിലെ പദം (Median) ${med} ആണ്.`
       };
     }
+  },
+    {
+    cases: [[12,3],[15,5],[20,4],[24,6],[18,3],[30,5],[16,4],[28,7],[36,6],[40,8]],
+    build: ([total, part]) => {
+      const ans = (part / total) * 100;
+      const ansStr = Number.isInteger(ans) ? `${ans}%` : `${ans.toFixed(1)}%`;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `What percentage of ${total} is ${part}?`,
+        opts: [ansStr, `${part}%`, `${100 - (Number.isInteger(ans) ? ans : Math.round(ans))}%`, `${total / part}%`],
+        ans: 0,
+        reason: `ശതമാനം = (${part} / ${total}) × 100 = ${ansStr}.`
+      };
+    }
+  },
+  {
+    cases: [[4,6,8],[6,8,10],[5,10,15],[8,12,16],[3,5,7],[10,15,20],[12,18,24],[6,9,12],[14,21,28],[15,25,30]],
+    build: ([a, b, c]) => {
+      const p = a + b + c;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `Find the perimeter of a triangle whose sides are ${a} cm, ${b} cm, and ${c} cm.`,
+        opts: [String(p - 2), String(p), String(p + 2), String(a * b)],
+        ans: 1,
+        reason: `ത്രികോണത്തിന്റെ ചുറ്റളവ് (Perimeter) = ${a} + ${b} + ${c} = ${p} cm.`
+      };
+    }
+  },
+  {
+    cases: [[5,8],[6,10],[7,12],[8,14],[9,16],[10,18],[12,20],[4,6],[11,15],[15,22]],
+    build: ([l, b]) => {
+      const p = 2 * (l + b);
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `Find the perimeter of a rectangle of length ${l} cm and breadth ${b} cm.`,
+        opts: [String(l + b), String(p), String(l * b), String(p + 4)],
+        ans: 1,
+        reason: `ചതുരത്തിന്റെ ചുറ്റളവ് = 2(l + b) = 2(${l} + ${b}) = ${p} cm.`
+      };
+    }
+  },
+  {
+    cases: [4, 5, 6, 7, 8, 9, 10, 12, 15, 20],
+    build: (s) => {
+      const p = 4 * s;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `What is the perimeter of a square of side ${s} cm?`,
+        opts: [String(s * s), String(p), String(2 * s), String(p + s)],
+        ans: 1,
+        reason: `സമചതുരത്തിന്റെ ചുറ്റളവ് = 4 × വശം = 4 × ${s} = ${p} cm.`
+      };
+    }
+  },
+  {
+    cases: [[2,3],[3,4],[4,5],[5,6],[6,7],[1,2],[3,5],[2,5],[4,7],[5,8]],
+    build: ([a, b]) => {
+      const sum = a + b;
+      const diff = Math.abs(a - b);
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `If two numbers are in the ratio ${a}:${b} and their difference is ${diff}, what is their sum?`,
+        opts: [String(sum), String(a * b), String(diff * 2), String(sum + 2)],
+        ans: 0,
+        reason: `അംശബന്ധ വ്യത്യാസം |${a} - ${b}| = ${diff} ആയതിനാൽ യഥാർത്ഥ സംഖ്യകൾ ${a}-ഉം ${b}-ഉം ആണ്. അവയുടെ തുക = ${sum}.`
+      };
+    }
+  },
+  {
+    cases: [[2,5,7],[3,4,8],[1,6,9],[4,3,6],[2,7,5],[5,2,6],[3,8,4],[6,1,5],[2,9,3],[4,6,2]],
+    build: ([a, b, c]) => {
+      const val = a * c + b * c;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `Simplify: ${a} × ${c} + ${b} × ${c}.`,
+        opts: [String(val - c), String(val), String(a + b + c), String(val + c)],
+        ans: 1,
+        reason: `(${a} + ${b}) × ${c} = ${a + b} × ${c} = ${val}.`
+      };
+    }
+  },
+  {
+    cases: [[3,2],[4,3],[5,2],[2,4],[6,2],[3,3],[4,2],[5,3],[2,5],[7,2]],
+    build: ([a, n]) => {
+      const ans = Math.pow(a, n);
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `Evaluate ${a}^${n}.`,
+        opts: [String(a * n), String(ans), String(ans + a), String(ans - 1)],
+        ans: 1,
+        reason: `${a}^${n} എന്നത് ${a} സ്വയം ${n} തവണ ഗുണിക്കുന്നതിന്റെ ഫലമാണ്; ഉത്തരം ${ans}.`
+      };
+    }
+  },
+  {
+    cases: [[16,4],[25,5],[36,6],[49,7],[64,8],[81,9],[100,10],[121,11],[144,12],[169,13]],
+    build: ([sq, root]) => ({
+      exam: "HSA", sub: "HSA - Mathematics",
+      q: `What is the positive square root of ${sq}?`,
+      opts: [String(root), String(root * 2), String(sq / 2), String(root - 1)],
+      ans: 0,
+      reason: `${root} × ${root} = ${sq} ആയതിനാൽ √${sq} = ${root}.`
+    })
+  },
+  {
+    cases: [[8,2],[27,3],[64,4],[125,5],[216,6],[343,7],[512,8],[729,9],[1000,10],[1,1]],
+    build: ([cb, root]) => ({
+      exam: "HSA", sub: "HSA - Mathematics",
+      q: `What is the cube root (∛) of ${cb}?`,
+      opts: [String(root * 3), String(root), String(cb / 3), String(root + 1)],
+      ans: 1,
+      reason: `${root}^3 = ${cb} ആയതിനാൽ ∛${cb} = ${root}.`
+    })
+  },
+  {
+    cases: [[10,20],[15,25],[12,18],[20,30],[8,16],[14,22],[25,35],[18,24],[30,40],[5,15]],
+    build: ([a, b]) => {
+      const avg = (a + b) / 2;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `What is the arithmetic mean (average) of ${a} and ${b}?`,
+        opts: [String(a + b), String(avg), String(b - a), String(avg + 2)],
+        ans: 1,
+        reason: `ശരാശരി (Mean) = (${a} + ${b}) / 2 = ${a + b} / 2 = ${avg}.`
+      };
+    }
   }
 ];
