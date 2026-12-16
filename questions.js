@@ -1194,7 +1194,139 @@ window.EXTERNAL_QUESTIONS = [
       ans: 1,
       reason: `S_∞ = a / (1 - r) = ${a} / (1 - ${rStr}) = ${ans}.`
     })
+  },
+    {
+    cases: [[12,18],[15,25],[16,24],[20,30],[14,21],[18,27],[24,36],[10,15],[28,42],[30,45]],
+    build: ([a, b]) => {
+      const gcd = (x, y) => (y === 0 ? x : gcd(y, x % y));
+      const g = gcd(a, b);
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `What is the HCF (GCD) of ${a} and ${b}?`,
+        opts: [String(g), String(g * 2), String((a * b) / g), "1"],
+        ans: 0,
+        reason: `${a}-ന്റെയും ${b}-ന്റെയും പൊതുഘടകങ്ങളിൽ ഏറ്റവും വലുത് (HCF) ${g} ആണ്.`
+      };
+    }
+  },
+  {
+    cases: [[4,6],[6,8],[5,10],[8,12],[3,9],[6,15],[10,15],[4,10],[9,12],[7,14]],
+    build: ([a, b]) => {
+      const gcd = (x, y) => (y === 0 ? x : gcd(y, x % y));
+      const lcm = (a * b) / gcd(a, b);
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `What is the LCM of ${a} and ${b}?`,
+        opts: [String(a * b), String(lcm), String(gcd(a, b)), String(lcm * 2)],
+        ans: 1,
+        reason: `${a}-ന്റെയും ${b}-ന്റെയും ഏറ്റവും ചെറിയ പൊതുഗുണിതം (LCM) ${lcm} ആണ്.`
+      };
+    }
+  },
+  {
+    cases: [[500,10,2],[1000,8,3],[2000,5,2],[1500,12,2],[800,10,3],[2500,6,2],[1200,10,2],[4000,5,3],[3000,8,2],[1600,10,2]],
+    build: ([p, r, t]) => {
+      const si = (p * r * t) / 100;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `Find the Simple Interest on ₹${p} at ${r}% per annum for ${t} years.`,
+        opts: [String(si), String(si + p / 10), String(p + si), String(si / 2)],
+        ans: 0,
+        reason: `Simple Interest = (P × R × T) / 100 = (${p} × ${r} × ${t}) / 100 = ₹${si}.`
+      };
+    }
+  },
+  {
+    cases: [[100,120],[200,250],[400,340],[500,600],[250,200],[800,1000],[600,510],[300,375],[1000,850],[450,540]],
+    build: ([cp, sp]) => {
+      const diff = sp - cp;
+      const pct = Math.abs((diff / cp) * 100);
+      const type = diff >= 0 ? "Profit" : "Loss";
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `An item is bought for ₹${cp} and sold for ₹${sp}. What is the percentage ${type.toLowerCase()}?`,
+        opts: [`${pct + 5}%`, `${pct}%`, `${pct * 2}%`, `${Math.abs(diff)}%`],
+        ans: 1,
+        reason: `${type} = ₹${Math.abs(diff)}. ശതമാനം = (${Math.abs(diff)} / ${cp}) × 100 = ${pct}%.`
+      };
+    }
+  },
+  {
+    cases: [[60,2],[80,3],[90,4],[100,5],[72,2.5],[120,3],[50,4],[110,2],[84,3],[96,2.5]],
+    build: ([speed, time]) => {
+      const dist = speed * time;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `A vehicle travels at a uniform speed of ${speed} km/h for ${time} hours. Find the distance covered.`,
+        opts: [String(speed + time), String(dist), String(speed / time), String(dist + speed)],
+        ans: 1,
+        reason: `ദൂരം (Distance) = വേഗത × സമയം = ${speed} × ${time} = ${dist} km.`
+      };
+    }
+  },
+  {
+    cases: [[3,4],[5,12],[8,15],[7,24],[6,8],[9,12],[10,24],[12,16],[15,20],[20,21]],
+    build: ([a, b]) => {
+      const c = Math.sqrt(a * a + b * b);
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `In a right-angled triangle, the two perpendicular sides are ${a} cm and ${b} cm. Find the hypotenuse.`,
+        opts: [String(c), String(a + b), String(c + 2), String(Math.abs(a - b))],
+        ans: 0,
+        reason: `പൈതഗോറസ് സിദ്ധാന്തപ്രകാരം കർണ്ണം = √(${a}^2 + ${b}^2) = √(${a*a + b*b}) = ${c} cm.`
+      };
+    }
+  },
+  {
+    cases: [[4,6,5],[8,10,6],[3,5,4],[7,9,8],[10,14,12],[5,11,8],[6,12,9],[2,8,5],[12,18,15],[9,15,12]],
+    build: ([a, b, h]) => {
+      const area = 0.5 * (a + b) * h;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `Find the area of a trapezium with parallel sides ${a} cm and ${b} cm, and height ${h} cm.`,
+        opts: [String((a + b) * h), String(area), String(a * b * h), String(area + h)],
+        ans: 1,
+        reason: `ട്രപീഷ്യത്തിന്റെ പരപ്പളവ് = (1/2) × (സമാന്തര വശങ്ങളുടെ തുക) × ഉയരം = 0.5 × (${a}+${b}) × ${h} = ${area} cm².`
+      };
+    }
+  },
+  {
+    cases: [[3,4,5],[4,5,6],[6,8,10],[5,7,8],[2,3,4],[7,8,9],[10,5,4],[8,6,5],[12,5,3],[9,4,2]],
+    build: ([l, w, h]) => {
+      const vol = l * w * h;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `Find the volume of a cuboid of length ${l} cm, breadth ${w} cm, and height ${h} cm.`,
+        opts: [String(l + w + h), String(vol), String(2 * (l*w + w*h + h*l)), String(vol / 2)],
+        ans: 1,
+        reason: `സമചതുരസ്‌തംഭത്തിന്റെ (cuboid) വ്യാപ്തം = l × b × h = ${l} × ${w} × ${h} = ${vol} cm³.`
+      };
+    }
+  },
+  {
+    cases: [[6,12],[8,24],[10,30],[12,48],[15,60],[5,20],[9,36],[4,16],[7,28],[11,44]],
+    build: ([a, b]) => {
+      const m = Math.sqrt(a * b);
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `Find the positive geometric mean between ${a} and ${b}.`,
+        opts: [String((a + b) / 2), String(m), String(a * b), String(b - a)],
+        ans: 1,
+        reason: `ജ്യാമിതീയ മാധ്യം (Geometric Mean) = √(${a} × ${b}) = √(${a*b}) = ${m}.`
+      };
+    }
+  },
+  {
+    cases: [[1,2,3,4,5],[2,4,6,8,10],[5,10,15,20,25],[3,6,9,12,15],[10,20,30,40,50],[4,8,12,16,20],[7,14,21,28,35],[1,3,5,7,9],[11,12,13,14,15],[2,5,8,11,14]],
+    build: (arr) => {
+      const med = arr[2];
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `Find the median of the sorted data: ${arr.join(", ")}.`,
+        opts: [String(arr[0]), String(med), String(arr[4]), String(med + 1)],
+        ans: 1,
+        reason: `ക്രമീകരിച്ച 5 സംഖ്യകളുടെ നടുവിലെ പദം (Median) ${med} ആണ്.`
+      };
+    }
   }
 ];
-  
-  
