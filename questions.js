@@ -953,8 +953,271 @@ window.EXTERNAL_QUESTIONS = [
     
   
   
-  
-  
-    
+window.QUESTION_TEMPLATES = [
+  {
+    // Model 1: Quadratic Sum of Roots (10 questions)
+    cases: [[1,-5,6],[2,-8,3],[3,9,-4],[1,7,10],[4,-12,5],[5,15,-2],[2,6,1],[1,-9,14],[3,-15,8],[6,-18,7]],
+    build: ([a, b, c]) => {
+      const sum = (-b / a);
+      const ansStr = Number.isInteger(sum) ? String(sum) : (-b) + "/" + a;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `What is the sum of the roots of the quadratic equation ${a}x^2 + (${b})x + (${c}) = 0?`,
+        opts: [ansStr, String(b/a), String(c/a), String(-c/a)],
+        ans: 0,
+        reason: `മൂലങ്ങളുടെ തുക = -b/a = -(${b})/${a} = ${ansStr}.`
+      };
+    }
+  },
+  {
+    // Model 2: Quadratic Product of Roots (10 questions)
+    cases: [[1,-5,6],[2,-7,8],[3,4,-9],[1,8,15],[4,-3,12],[5,2,-20],[2,9,10],[1,-6,8],[3,11,6],[4,7,-16]],
+    build: ([a, b, c]) => {
+      const prod = c / a;
+      const ansStr = Number.isInteger(prod) ? String(prod) : c + "/" + a;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `What is the product of the roots of the quadratic equation ${a}x^2 + (${b})x + (${c}) = 0?`,
+        opts: [String(-b/a), ansStr, String(-c/a), String(b/a)],
+        ans: 1,
+        reason: `മൂലങ്ങളുടെ ഗുണനഫലം = c/a = ${c}/${a} = ${ansStr}.`
+      };
+    }
+  },
+  {
+    // Model 3: Arithmetic Progression nth term (10 questions)
+    cases: [[2,3,10],[5,4,12],[1,6,15],[10,5,20],[3,7,8],[4,2,25],[7,3,11],[12,4,9],[6,5,14],[8,6,10]],
+    build: ([a, d, n]) => {
+      const tn = a + (n - 1) * d;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `In an AP with first term a = ${a} and common difference d = ${d}, find the ${n}th term.`,
+        opts: [String(tn - d), String(tn), String(tn + d), String(a + n * d)],
+        ans: 1,
+        reason: `a_n = a + (n - 1)d = ${a} + (${n} - 1)×${d} = ${tn}.`
+      };
+    }
+  },
+  {
+    // Model 4: AP Sum of n terms (10 questions)
+    cases: [[1,1,10],[2,2,10],[1,2,15],[3,3,8],[5,5,12],[4,2,10],[2,3,12],[6,4,10],[1,3,20],[5,2,15]],
+    build: ([a, d, n]) => {
+      const sn = (n / 2) * (2 * a + (n - 1) * d);
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `Find the sum of the first ${n} terms of an AP where a = ${a} and d = ${d}.`,
+        opts: [String(sn), String(sn + n), String(sn - n), String(n * (a + d))],
+        ans: 0,
+        reason: `S_n = (n/2)[2a + (n-1)d] = (${n}/2)[${2*a} + ${(n-1)*d}] = ${sn}.`
+      };
+    }
+  },
+  {
+    // Model 5: 2x2 Matrix Determinant (10 questions)
+    cases: [[3,2,1,4],[5,3,2,2],[4,1,3,2],[6,5,2,3],[7,4,3,2],[8,3,5,2],[2,5,1,4],[9,4,2,1],[6,2,4,3],[5,7,2,3]],
+    build: ([a, b, c, d]) => {
+      const det = a * d - b * c;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `Find the determinant of the 2×2 matrix [[${a}, ${b}], [${c}, ${d}]].`,
+        opts: [String(a*d + b*c), String(det), String(-det), String(a*c - b*d)],
+        ans: 1,
+        reason: `Determinant = (${a}×${d}) - (${b}×${c}) = ${a*d} - ${b*c} = ${det}.`
+      };
+    }
+  },
+  {
+    // Model 6: Distance from Origin (Pythagorean triples) (10 questions)
+    cases: [[3,4,5],[6,8,10],[5,12,13],[8,15,17],[7,24,25],[9,12,15],[12,16,20],[15,20,25],[9,40,41],[20,21,29]],
+    build: ([x, y, r]) => ({
+      exam: "HSA", sub: "HSA - Mathematics",
+      q: `What is the distance of the point (${x}, ${y}) from the origin (0, 0)?`,
+      opts: [String(x + y), String(r), String(r + 1), String(Math.abs(x - y))],
+      ans: 1,
+      reason: `Distance = √(${x}^2 + ${y}^2) = √(${x*x + y*y}) = ${r}.`
+    })
+  },
+  {
+    // Model 7: Slope of Line ax + by = c (10 questions)
+    cases: [[2,3,6],[4,2,8],[3,5,15],[6,3,12],[5,2,10],[1,4,8],[3,2,9],[4,5,20],[2,5,10],[6,4,24]],
+    build: ([a, b, c]) => {
+      const val = -a / b;
+      const ansStr = Number.isInteger(val) ? String(val) : `-${a}/${b}`;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `What is the slope of the straight line ${a}x + ${b}y = ${c}?`,
+        opts: [String(a/b), ansStr, String(b/a), String(-b/a)],
+        ans: 1,
+        reason: `y = (-${a}/${b})x + ${c}/${b} ആയതിനാൽ slope = ${ansStr}.`
+      };
+    }
+  },
+  {
+    // Model 8: Derivative of k * x^n at x = 2 (10 questions)
+    cases: [[2,3],[3,2],[4,3],[5,2],[1,4],[2,4],[3,3],[6,2],[1,5],[4,2]],
+    build: ([k, n]) => {
+      const res = k * n * Math.pow(2, n - 1);
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `If f(x) = ${k}x^${n}, what is the value of f'(2)?`,
+        opts: [String(res), String(k * Math.pow(2, n)), String(k * n * 2), String(res / 2)],
+        ans: 0,
+        reason: `f'(x) = ${k*n}x^${n-1}. x = 2 നൽകുമ്പോൾ f'(2) = ${k*n} × 2^${n-1} = ${res}.`
+      };
+    }
+  },
+  {
+    // Model 9: Definite Integral of k*x from 0 to b (10 questions)
+    cases: [[2,4],[4,3],[6,2],[2,5],[8,2],[4,4],[6,3],[10,2],[2,6],[4,5]],
+    build: ([k, b]) => {
+      const ans = (k * b * b) / 2;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `Evaluate the definite integral ∫_0^${b} ${k}x dx.`,
+        opts: [String(k * b), String(ans), String(ans * 2), String(ans + b)],
+        ans: 1,
+        reason: `∫_0^${b} ${k}x dx = [${k/2}x^2]_0^${b} = ${k/2} × ${b*b} = ${ans}.`
+      };
+    }
+  },
+  {
+    // Model 10: Combinations nCr (10 questions)
+    cases: [[5,2,10],[6,2,15],[7,3,35],[8,3,56],[9,2,36],[10,2,45],[10,3,120],[6,4,15],[7,2,21],[8,2,28]],
+    build: ([n, r, ans]) => ({
+      exam: "HSA", sub: "HSA - Mathematics",
+      q: `What is the value of ${n}C${r}?`,
+      opts: [String(ans), String(n * r), String(ans + n), String(ans - 1)],
+      ans: 0,
+      reason: `${n}C${r} = ${n}! / (${r}! × ${n-r}!) = ${ans}.`
+    })
+  },
+    {
+    // Model 11: Permutations nPr (10 questions)
+    cases: [[4,2,12],[5,2,20],[5,3,60],[6,2,30],[6,3,120],[7,2,42],[4,3,24],[8,2,56],[9,2,72],[10,2,90]],
+    build: ([n, r, ans]) => ({
+      exam: "HSA", sub: "HSA - Mathematics",
+      q: `What is the value of ${n}P${r}?`,
+      opts: [String(n * r), String(ans), String(ans / 2), String(ans + 10)],
+      ans: 1,
+      reason: `${n}P${r} = ${n}! / (${n}-${r})! = ${ans}.`
+    })
+  },
+  {
+    // Model 12: Number of Subsets of a Set (10 questions)
+    cases: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    build: (n) => {
+      const ans = Math.pow(2, n);
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `How many subsets does a set with ${n} element(s) have?`,
+        opts: [String(n * 2), String(ans), String(ans - 1), String(n * n)],
+        ans: 1,
+        reason: `n അംഗങ്ങളുള്ള ഗണത്തിന്റെ ഉപഗണങ്ങളുടെ എണ്ണം 2^n = 2^${n} = ${ans}.`
+      };
+    }
+  },
+  {
+    // Model 13: Number of Diagonals in an n-sided Polygon (10 questions)
+    cases: [[4,2],[5,5],[6,9],[7,14],[8,20],[9,27],[10,35],[11,44],[12,54],[15,90]],
+    build: ([n, ans]) => ({
+      exam: "HSA", sub: "HSA - Mathematics",
+      q: `How many diagonals does a regular polygon with ${n} sides have?`,
+      opts: [String(n), String(ans), String(n * (n - 1) / 2), String(ans + n)],
+      ans: 1,
+      reason: `വികർണ്ണങ്ങളുടെ എണ്ണം = n(n - 3)/2 = ${n}(${n - 3})/2 = ${ans}.`
+    })
+  },
+  {
+    // Model 14: Sum of Interior Angles of an n-sided Polygon (10 questions)
+    cases: [3, 4, 5, 6, 7, 8, 9, 10, 12, 15],
+    build: (n) => {
+      const ans = (n - 2) * 180;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `What is the sum of the interior angles of a polygon with ${n} sides?`,
+        opts: [String(n * 180) + "°", ans + "°", String((n - 1) * 180) + "°", "360°"],
+        ans: 1,
+        reason: `ആന്തരിക കോണുകളുടെ തുക = (n - 2) × 180° = (${n} - 2) × 180° = ${ans}°. `
+      };
+    }
+  },
+  {
+    // Model 15: Logarithm Base 2 Evaluation (10 questions)
+    cases: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    build: (k) => {
+      const val = Math.pow(2, k);
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `What is the value of log2(${val})?`,
+        opts: [String(k), String(k + 1), String(val / 2), String(k * 2)],
+        ans: 0,
+        reason: `${val} = 2^${k} ആയതിനാൽ log2(${val}) = ${k}.`
+      };
+    }
+  },
+  {
+    // Model 16: Complex Number Modulus |a + bi| (10 questions)
+    cases: [[3,4,5],[6,8,10],[5,12,13],[8,15,17],[7,24,25],[9,12,15],[12,16,20],[15,20,25],[9,40,41],[20,21,29]],
+    build: ([a, b, r]) => ({
+      exam: "HSA", sub: "HSA - Mathematics",
+      q: `Find the modulus |z| of the complex number z = ${a} + ${b}i.`,
+      opts: [String(a + b), String(r), String(r * r), String(Math.abs(a - b))],
+      ans: 1,
+      reason: `|z| = √(${a}^2 + ${b}^2) = √(${a*a + b*b}) = ${r}.`
+    })
+  },
+  {
+    // Model 17: Powers of Imaginary Unit i^n (10 questions)
+    cases: [6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+    build: (n) => {
+      const map = ["1", "i", "-1", "-i"];
+      const ans = map[n % 4];
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `Simplify i^${n}, where i = √(-1).`,
+        opts: ["1", "-1", "i", "-i"],
+        ans: ["1", "-1", "i", "-i"].indexOf(ans),
+        reason: `${n} നെ 4 കൊണ്ട് ഹരിക്കുമ്പോൾ ശിഷ്ടം ${n % 4} ആയതിനാൽ i^${n} = i^${n % 4} = ${ans}.`
+      };
+    }
+  },
+  {
+    // Model 18: Empirical Mode = 3*Median - 2*Mean (10 questions)
+    cases: [[10,12],[15,18],[20,22],[12,15],[25,28],[30,32],[18,20],[14,16],[22,25],[40,45]],
+    build: ([mean, median]) => {
+      const mode = 3 * median - 2 * mean;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `If Mean = ${mean} and Median = ${median}, find the empirical Mode.`,
+        opts: [String(mode - 2), String(mode), String(mode + 2), String(median + mean)],
+        ans: 1,
+        reason: `Mode = 3(Median) - 2(Mean) = 3(${median}) - 2(${mean}) = ${3*median} - ${2*mean} = ${mode}.`
+      };
+    }
+  },
+  {
+    // Model 19: Circle Area from Radius (10 questions)
+    cases: [2, 3, 4, 5, 6, 7, 8, 9, 10, 12],
+    build: (r) => ({
+      exam: "HSA", sub: "HSA - Mathematics",
+      q: `What is the area of a circle whose radius is ${r} cm?`,
+      opts: [`${2*r}π cm²`, `${r*r}π cm²`, `${4*r*r}π cm²`, `${r}π cm²`],
+      ans: 1,
+      reason: `വൃത്തത്തിന്റെ പരപ്പളവ് = πr^2 = π(${r}^2) = ${r*r}π cm².`
+    })
+  },
+  {
+    // Model 20: Infinite GP Sum a / (1 - r) (10 questions)
+    cases: [[4,"1/2",8],[6,"1/3",9],[9,"1/4",12],[10,"1/2",20],[8,"1/5",10],[12,"1/3",18],[15,"1/4",20],[14,"1/8",16],[16,"1/5",20],[18,"1/4",24]],
+    build: ([a, rStr, ans]) => ({
+      exam: "HSA", sub: "HSA - Mathematics",
+      q: `Find the sum to infinity of a GP with first term a = ${a} and common ratio r = ${rStr}.`,
+      opts: [String(ans - 2), String(ans), String(ans + 4), String(a * 2)],
+      ans: 1,
+      reason: `S_∞ = a / (1 - r) = ${a} / (1 - ${rStr}) = ${ans}.`
+    })
+  }
 ];
+  
+          
       
