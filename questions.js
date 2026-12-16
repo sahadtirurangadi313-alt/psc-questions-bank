@@ -349,7 +349,612 @@ window.EXTERNAL_QUESTIONS = [
     opts: ["4a^2", "6a^2", "a^3", "2a^3"],
     ans: 2,
     reason: "വശം 'a' ആയ സമചതുരക്കട്ടയുടെ (cube) വ്യാപ്തം (volume) a^3 ആണ്."
-    }
+    },
+    {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the value of sin(90°) + cos(0°)?",
+    opts: ["0", "1", "2", "√2"],
+    ans: 2,
+    reason: "sin(90°) = 1, cos(0°) = 1 ആയതിനാൽ 1 + 1 = 2."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "If f(x) = 3x^2 - 4x + 5, what is f(2)?",
+    opts: ["9", "11", "13", "7"],
+    ans: 0,
+    reason: "f(2) = 3(2^2) - 4(2) + 5 = 3(4) - 8 + 5 = 12 - 8 + 5 = 9."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the number of subsets of a set containing 4 elements?",
+    opts: ["4", "8", "12", "16"],
+    ans: 3,
+    reason: "n അംഗങ്ങളുള്ള ഒരു ഗണത്തിന്റെ (set) ഉപഗണങ്ങളുടെ (subsets) എണ്ണം 2^n ആണ്. ഇവിടെ 2^4 = 16."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the sum of the first n odd natural numbers?",
+    opts: ["n(n+1)/2", "n^2", "n(n+1)", "2n"],
+    ans: 1,
+    reason: "ആദ്യത്തെ n ഒറ്റസംഖ്യകളുടെ (1 + 3 + 5 + ... + (2n-1)) തുക n^2 ആണ്."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the value of log2(32)?",
+    opts: ["4", "5", "6", "8"],
+    ans: 1,
+    reason: "32 = 2^5 ആയതിനാൽ log2(32) = 5."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "In a geometric progression (GP), first term a = 2 and common ratio r = 3. What is the 4th term?",
+    opts: ["18", "24", "54", "162"],
+    ans: 2,
+    reason: "GP-യുടെ n-ാം പദം a_n = a · r^(n-1). ഇവിടെ a_4 = 2 × 3^(4-1) = 2 × 27 = 54."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the distance between two parallel lines 3x + 4y + 5 = 0 and 3x + 4y - 5 = 0?",
+    opts: ["1", "2", "5", "10"],
+    ans: 1,
+    reason: "രണ്ട് സമാന്തര രേഖകൾ ax + by + c1 = 0, ax + by + c2 = 0 തമ്മിലുള്ള ദൂരം |c1 - c2| / √(a^2 + b^2) ആണ്. ഇവിടെ |5 - (-5)| / √(3^2 + 4^2) = 10 / 5 = 2."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the derivative of tan(x) with respect to x?",
+    opts: ["cot(x)", "sec^2(x)", "-cosec^2(x)", "sec(x)tan(x)"],
+    ans: 1,
+    reason: "d/dx [tan(x)] = sec^2(x)."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the integral of 1/x with respect to x (for x > 0)?",
+    opts: ["ln(x) + C", "-1/x^2 + C", "e^x + C", "x^2/2 + C"],
+    ans: 0,
+    reason: "d/dx [ln(x)] = 1/x ആയതിനാൽ integral of (1/x) dx = ln(x) + C."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "How many ways can 4 different books be arranged in a row?",
+    opts: ["4", "12", "24", "16"],
+    ans: 2,
+    reason: "4 വ്യത്യസ്ത വസ്തുക്കൾ ഒരു നിരയിൽ ക്രമീകരിക്കാനുള്ള വഴികളുടെ എണ്ണം 4! = 4 × 3 × 2 × 1 = 24."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the midpoint of the line segment joining (2, 6) and (8, 2)?",
+    opts: ["(5, 4)", "(4, 5)", "(10, 8)", "(3, 2)"],
+    ans: 0,
+    reason: "Midpoint = ((x1+x2)/2, (y1+y2)/2) = ((2+8)/2, (6+2)/2) = (5, 4)."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "If cos(A) = 12/13 and A is acute, what is tan(A)?",
+    opts: ["5/12", "12/5", "5/13", "13/5"],
+    ans: 0,
+    reason: "Adjacent = 12, Hypotenuse = 13 -> Opposite = √(13^2 - 12^2) = 5. അതിനാൽ tan(A) = Opposite / Adjacent = 5/12."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the mean of the first 5 prime numbers (2, 3, 5, 7, 11)?",
+    opts: ["5", "5.6", "6", "6.4"],
+    ans: 1,
+    reason: "തുക = 2 + 3 + 5 + 7 + 11 = 28. Mean = 28 / 5 = 5.6."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the volume of a cylinder of radius r and height h?",
+    opts: ["πr^2h", "(1/3)πr^2h", "2πrh", "πr^2"],
+    ans: 0,
+    reason: "ആരം r-ഉം ഉയരം h-ഉം ഉള്ള സിലിണ്ടറിന്റെ വ്യാപ്തം πr^2h ആണ്."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "If x^2 - 9 = 0, what are the roots of x?",
+    opts: ["3 only", "-3 only", "3 and -3", "9 and -9"],
+    ans: 2,
+    reason: "x^2 = 9 ആയതിനാൽ x = ±3, അതായത് 3-ഉം -3-ഉം."
+  },
+    {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the value of sin^2(30°) + cos^2(30°)?",
+    opts: ["0", "1/2", "1", "3/2"],
+    ans: 2,
+    reason: "ഏത് കോണിനും (θ) sin^2(θ) + cos^2(θ) = 1 എന്ന അടിസ്ഥാന തത്വാസമത (identity) അനുസരിച്ച് ഉത്തരം 1 ആണ്."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "If log10(5) + log10(20) = x, what is the value of x?",
+    opts: ["1", "2", "10", "100"],
+    ans: 1,
+    reason: "log(a) + log(b) = log(ab) ആയതിനാൽ log10(5 × 20) = log10(100) = 2."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the sum of the first n even natural numbers?",
+    opts: ["n^2", "n(n+1)", "n(n-1)", "2n(n+1)"],
+    ans: 1,
+    reason: "ആദ്യത്തെ n ഇരട്ടസംഖ്യകളുടെ (2 + 4 + 6 + ... + 2n) തുക 2 × [n(n+1)/2] = n(n+1) ആണ്."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the volume of a cone of radius r and height h?",
+    opts: ["πr^2h", "(1/3)πr^2h", "(2/3)πr^3", "(4/3)πr^3"],
+    ans: 1,
+    reason: "ആരം r-ഉം ഉയരം h-ഉം ഉള്ള കോൺ (cone)-ന്റെ വ്യാപ്തം (1/3)πr^2h ആണ്."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the volume of a sphere of radius r?",
+    opts: ["4πr^2", "(4/3)πr^3", "(2/3)πr^3", "πr^3"],
+    ans: 1,
+    reason: "ആരം r ആയ ഗോളത്തിന്റെ (sphere) വ്യാപ്തം (4/3)πr^3 ആണ്. (4πr^2 എന്നത് ഉപരിതല വിസ്തീർണ്ണമാണ്)."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "How many permutations are there of the letters in the word 'MATH'?",
+    opts: ["4", "8", "16", "24"],
+    ans: 3,
+    reason: "'MATH' എന്ന വാക്കിൽ 4 വ്യത്യസ്ത അക്ഷരങ്ങളുള്ളതിനാൽ ക്രമീകരണങ്ങളുടെ എണ്ണം 4! = 24 ആണ്."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the value of 8C2 (combinations of 8 items taken 2 at a time)?",
+    opts: ["16", "28", "56", "64"],
+    ans: 1,
+    reason: "8C2 = (8 × 7) / (2 × 1) = 56 / 2 = 28."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the derivative of cos(x) with respect to x?",
+    opts: ["sin(x)", "-sin(x)", "cos(x)", "-cos(x)"],
+    ans: 1,
+    reason: "d/dx [cos(x)] = -sin(x) ആണ്."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the integral of e^x with respect to x?",
+    opts: ["xe^(x-1) + C", "e^x + C", "ln(x) + C", "e^(x+1)/(x+1) + C"],
+    ans: 1,
+    reason: "d/dx [e^x] = e^x ആയതിനാൽ integral of e^x dx = e^x + C."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "If a matrix A is of order 2 × 3 and B is of order 3 × 4, what is the order of AB?",
+    opts: ["2 × 4", "3 × 3", "2 × 3", "3 × 4"],
+    ans: 0,
+    reason: "(2 × 3) മാട്രിക്സിനെയും (3 × 4) മാട്രിക്സിനെയും ഗുണിക്കുമ്പോൾ കിട്ടുന്ന AB മാട്രിക്സിന്റെ ഓർഡർ 2 × 4 ആയിരിക്കും."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "For a 2 × 2 matrix [[a, b], [c, d]], what is its inverse when ad - bc ≠ 0?",
+    opts: ["(1/(ad-bc)) [[d, -b], [-c, a]]", "(1/(ad-bc)) [[a, b], [c, d]]", "(1/(ab-cd)) [[d, b], [c, a]]", "(1/(ad+bc)) [[d, -b], [-c, a]]"],
+    ans: 0,
+    reason: "2×2 മാട്രിക്സ് [[a, b], [c, d]]-ന്റെ inverse = (1/(ad-bc)) [[d, -b], [-c, a]] ആണ്."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the value of (1 + i)(1 - i) where i = √(-1)?",
+    opts: ["0", "1", "2", "2i"],
+    ans: 2,
+    reason: "(1 + i)(1 - i) = 1^2 - i^2 = 1 - (-1) = 1 + 1 = 2."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "If the arithmetic mean of 4, 8, x, 14 is 10, what is the value of x?",
+    opts: ["10", "12", "14", "16"],
+    ans: 2,
+    reason: "(4 + 8 + x + 14) / 4 = 10 -> 26 + x = 40 -> x = 14."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the sum of the first n terms of a GP with first term 'a' and common ratio 'r' (r ≠ 1)?",
+    opts: ["a(r^n - 1)/(r - 1)", "a(n)(n+1)/2", "a/(1 - r)", "ar^(n-1)"],
+    ans: 0,
+    reason: "GP-യുടെ ആദ്യത്തെ n പദങ്ങളുടെ തുക S_n = a(r^n - 1)/(r - 1) (അല്ലെങ്കിൽ a(1 - r^n)/(1 - r)) ആണ്."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the distance from the origin (0, 0) to the line 3x + 4y - 10 = 0?",
+    opts: ["1", "2", "5", "10"],
+    ans: 1,
+    reason: "Distance = |0 + 0 - 10| / √(3^2 + 4^2) = 10 / 5 = 2."
+  },
+    {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the value of sin(30°) + cos(60°)?",
+    opts: ["0", "1/2", "1", "√3"],
+    ans: 2,
+    reason: "sin(30°) = 1/2, cos(60°) = 1/2 ആയതിനാൽ 1/2 + 1/2 = 1."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "If log2(x) = 4, what is the value of x?",
+    opts: ["8", "12", "16", "32"],
+    ans: 2,
+    reason: "log2(x) = 4 എന്നാൽ x = 2^4 = 16."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the sum of the first n squares (1^2 + 2^2 + ... + n^2)?",
+    opts: ["n(n+1)/2", "[n(n+1)/2]^2", "n(n+1)(2n+1)/6", "n(n-1)(2n-1)/6"],
+    ans: 2,
+    reason: "ആദ്യത്തെ n വർഗ്ഗസംഖ്യകളുടെ തുക n(n+1)(2n+1)/6 ആണ്."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the sum of the first n cubes (1^3 + 2^3 + ... + n^3)?",
+    opts: ["[n(n+1)/2]^2", "n(n+1)/2", "n(n+1)(2n+1)/6", "n^3(n+1)/2"],
+    ans: 0,
+    reason: "ആദ്യത്തെ n ഘനസംഖ്യകളുടെ തുക [n(n+1)/2]^2 ആണ്."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the value of 6C3?",
+    opts: ["10", "15", "20", "30"],
+    ans: 2,
+    reason: "6C3 = (6 × 5 × 4) / (3 × 2 × 1) = 120 / 6 = 20."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the derivative of x^4 with respect to x?",
+    opts: ["3x^3", "4x^3", "4x^4", "x^3/3"],
+    ans: 1,
+    reason: "Power rule പ്രകാരം d/dx [x^n] = n x^(n-1). ഇവിടെ 4x^3."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the integral of x^2 with respect to x?",
+    opts: ["2x + C", "x^3/3 + C", "x^2/2 + C", "3x^3 + C"],
+    ans: 1,
+    reason: "integral of x^n dx = x^(n+1)/(n+1) + C. ഇവിടെ x^3/3 + C."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the standard equation of a circle with center (0, 0) and radius r?",
+    opts: ["x + y = r", "x^2 + y^2 = r^2", "x^2 - y^2 = r^2", "(x-r)^2 + y^2 = 1"],
+    ans: 1,
+    reason: "മൂലബിന്ദു (0, 0) കേന്ദ്രമായും ആരം r ആയും ഉള്ള വൃത്തത്തിന്റെ സമവാക്യം x^2 + y^2 = r^2 ആണ്."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the value of i^4 where i = √(-1)?",
+    opts: ["1", "-1", "i", "-i"],
+    ans: 0,
+    reason: "i^2 = -1 ആയതിനാൽ i^4 = (i^2)^2 = (-1)^2 = 1."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the value of sec^2(θ) - tan^2(θ)?",
+    opts: ["0", "1", "-1", "tan^2(θ)"],
+    ans: 1,
+    reason: "sec^2(θ) - tan^2(θ) = 1 എന്ന ത്രികോണമിതി തത്വാസമത അനുസരിച്ച് ഉത്തരം 1 ആണ്."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "If the mean of 6 observations is 12, what is the sum of all 6 observations?",
+    opts: ["18", "60", "72", "84"],
+    ans: 2,
+    reason: "തുക = Mean × എണ്ണം = 12 × 6 = 72."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "In a right triangle, if tan(θ) = 3/4 and θ is acute, what is sin(θ)?",
+    opts: ["3/5", "4/5", "3/4", "4/3"],
+    ans: 0,
+    reason: "Opposite = 3, Adjacent = 4 -> Hypotenuse = √(3^2 + 4^2) = 5. അതിനാൽ sin(θ) = 3/5."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the curved surface area of a cylinder of radius r and height h?",
+    opts: ["2πrh", "πr^2h", "2πr(r+h)", "πrh"],
+    ans: 0,
+    reason: "സിലിണ്ടറിന്റെ വക്രതലം (curved surface area) = 2πrh ആണ്."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "If log10(x) = -2, what is the value of x?",
+    opts: ["0.01", "0.1", "100", "-20"],
+    ans: 0,
+    reason: "log10(x) = -2 എന്നാൽ x = 10^(-2) = 1/100 = 0.01."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the number of edges in a cube?",
+    opts: ["6", "8", "12", "10"],
+    ans: 2,
+    reason: "ഒരു സമചതുരക്കട്ടയ്ക്ക് (cube) 6 മുഖങ്ങളും (faces), 8 മൂലകളും (vertices), 12 അരികുകളും (edges) ആണുള്ളത്."
+  },
+    {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the value of cos(60°) + tan(45°)?",
+    opts: ["1", "3/2", "2", "1/2"],
+    ans: 1,
+    reason: "cos(60°) = 1/2, tan(45°) = 1 ആയതിനാൽ 1/2 + 1 = 3/2."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "If log3(x) = 3, what is the value of x?",
+    opts: ["6", "9", "27", "81"],
+    ans: 2,
+    reason: "log3(x) = 3 എന്നാൽ x = 3^3 = 27."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the sum of the first 20 natural numbers?",
+    opts: ["190", "200", "210", "420"],
+    ans: 2,
+    reason: "n(n+1)/2 എന്ന സൂത്രവാക്യം ഉപയോഗിക്കുമ്പോൾ: 20 × 21 / 2 = 210."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the area of a triangle with base b and height h?",
+    opts: ["bh", "(1/2)bh", "2bh", "(1/3)bh"],
+    ans: 1,
+    reason: "പാദം b-ഉം ഉയരം h-ഉം ആയ ത്രികോണത്തിന്റെ പരപ്പളവ് (1/2) × base × height ആണ്."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the total surface area of a cube of side 'a'?",
+    opts: ["4a^2", "6a^2", "a^3", "12a"],
+    ans: 1,
+    reason: "വശം 'a' ആയ സമചതുരക്കട്ടയ്ക്ക് 6 സമചതുര മുഖങ്ങളുള്ളതിനാൽ ആകെ ഉപരിതല വിസ്തീർണ്ണം 6a^2 ആണ്."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the value of 5P2 (permutations of 5 items taken 2 at a time)?",
+    opts: ["10", "20", "25", "120"],
+    ans: 1,
+    reason: "5P2 = 5! / (5 - 2)! = 5! / 3! = 5 × 4 = 20."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the derivative of ln(x) with respect to x (for x > 0)?",
+    opts: ["e^x", "1/x", "-1/x", "ln(x)"],
+    ans: 1,
+    reason: "d/dx [ln(x)] = 1/x ആണ്."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the definite integral ∫_0^1 x dx?",
+    opts: ["0", "1/2", "1", "2"],
+    ans: 1,
+    reason: "∫_0^1 x dx = [x^2 / 2]_0^1 = 1/2 - 0 = 1/2."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the value of i^3 where i = √(-1)?",
+    opts: ["1", "-1", "i", "-i"],
+    ans: 3,
+    reason: "i^3 = i^2 · i = (-1) · i = -i."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the value of cosec^2(θ) - cot^2(θ)?",
+    opts: ["0", "1", "-1", "cot^2(θ)"],
+    ans: 1,
+    reason: "cosec^2(θ) - cot^2(θ) = 1 എന്ന ത്രികോണമിതി തത്വാസമത അനുസരിച്ച് ഉത്തരം 1 ആണ്."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "If the mode of a distribution is 18 and the mean is 12, what is the empirical median using Mode = 3 Median - 2 Mean?",
+    opts: ["14", "15", "16", "18"],
+    ans: 0,
+    reason: "18 = 3(Median) - 2(12) -> 18 = 3(Median) - 24 -> 3(Median) = 42 -> Median = 14."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "In a circle, the angle subtended by an arc at the center is how many times the angle subtended by it at any point on the remaining part of the circle?",
+    opts: ["Half", "Equal", "Twice", "Three times"],
+    ans: 2,
+    reason: "ഒരു ചാപം വൃത്തകേന്ദ്രത്തിൽ ഉണ്ടാക്കുന്ന കോൺ, വൃത്തത്തിന്റെ മറ്റൊരു ഭാഗത്ത് ഉണ്ടാക്കുന്ന കോണിന്റെ ഇരട്ടി (twice) ആയിരിക്കും."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the curved surface area of a cone of base radius r and slant height l?",
+    opts: ["πrl", "πr^2l", "2πrl", "πr(r+l)"],
+    ans: 0,
+    reason: "ആരം r-ഉം ചരിവുയരം (slant height) l-ഉം ഉള്ള കോൺ-ന്റെ വക്രതലം πrl ആണ്."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "If 2^(x+1) = 16, what is the value of x?",
+    opts: ["2", "3", "4", "5"],
+    ans: 1,
+    reason: "16 = 2^4 ആയതിനാൽ x + 1 = 4 -> x = 3."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the sum of the exterior angles of any convex polygon?",
+    opts: ["180°", "360°", "(n-2)180°", "90°"],
+    ans: 1,
+    reason: "ഏതൊരു കോൺവെക്സ് ബഹുഭുജത്തിന്റെയും (convex polygon) ബാഹ്യകോണുകളുടെ തുക എപ്പോഴും 360° ആണ്."
+  },
+    {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the value of sin(60°) * cos(30°)?",
+    opts: ["1/4", "1/2", "3/4", "√3/2"],
+    ans: 2,
+    reason: "sin(60°) = √3/2, cos(30°) = √3/2 ആയതിനാൽ (√3/2) * (√3/2) = 3/4."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "If log5(125) = x, what is the value of x?",
+    opts: ["2", "3", "4", "5"],
+    ans: 1,
+    reason: "125 = 5^3 ആയതിനാൽ log5(125) = 3."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the sum of an infinite geometric series with first term a = 6 and common ratio r = 1/3?",
+    opts: ["8", "9", "12", "18"],
+    ans: 1,
+    reason: "|r| < 1 ആയതിനാൽ S_∞ = a / (1 - r) = 6 / (1 - 1/3) = 6 / (2/3) = 9."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the area of an equilateral triangle of side 'a'?",
+    opts: ["(√3/2)a^2", "(√3/4)a^2", "(1/2)a^2", "√3 a^2"],
+    ans: 1,
+    reason: "വശം 'a' ആയ സമഭുജ ത്രികോണത്തിന്റെ (equilateral triangle) പരപ്പളവ് (√3/4)a^2 ആണ്."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the surface area of a hemisphere of radius r (including the base)?",
+    opts: ["2πr^2", "3πr^2", "4πr^2", "(2/3)πr^3"],
+    ans: 1,
+    reason: "അർദ്ധഗോളത്തിന്റെ വക്രതലം 2πr^2-ഉം അടിഭാഗം πr^2-ഉം ചേർത്ത് ആകെ ഉപരിതല വിസ്തീർണ്ണം 3πr^2 ആണ്."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the value of 7C2?",
+    opts: ["14", "21", "42", "49"],
+    ans: 1,
+    reason: "7C2 = (7 × 6) / (2 × 1) = 42 / 2 = 21."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the second derivative of x^3 with respect to x?",
+    opts: ["3x^2", "6x", "6", "x^2"],
+    ans: 1,
+    reason: "ആദ്യ ഡെറിവേറ്റീവ് d/dx(x^3) = 3x^2; രണ്ടാം ഡെറിവേറ്റീവ് d/dx(3x^2) = 6x."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the definite integral ∫_0^(π/2) cos(x) dx?",
+    opts: ["0", "1", "-1", "π/2"],
+    ans: 1,
+    reason: "∫_0^(π/2) cos(x) dx = [sin(x)]_0^(π/2) = sin(π/2) - sin(0) = 1 - 0 = 1."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the modulus of the complex number z = 3 + 4i?",
+    opts: ["3", "4", "5", "7"],
+    ans: 2,
+    reason: "|z| = √(3^2 + 4^2) = √(9 + 16) = √25 = 5."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the value of tan(60°) * cot(60°)?",
+    opts: ["0", "1", "3", "1/3"],
+    ans: 1,
+    reason: "cot(θ) = 1 / tan(θ) ആയതിനാൽ tan(60°) * cot(60°) = 1."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "If the variance of a dataset is 16, what is its standard deviation?",
+    opts: ["2", "4", "8", "256"],
+    ans: 1,
+    reason: "Standard deviation = √(Variance) = √16 = 4."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the angle in a semicircle?",
+    opts: ["45°", "60°", "90°", "180°"],
+    ans: 2,
+    reason: "അർദ്ധവൃത്തത്തിലെ കോൺ (angle in a semicircle) എപ്പോഴും 90° (മട്ടകോൺ) ആയിരിക്കും."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the discriminant of the quadratic equation 2x^2 + 5x + 2 = 0?",
+    opts: ["9", "16", "25", "41"],
+    ans: 0,
+    reason: "Discriminant Δ = b^2 - 4ac = 5^2 - 4(2)(2) = 25 - 16 = 9."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "If 3^(2x) = 81, what is the value of x?",
+    opts: ["1", "2", "3", "4"],
+    ans: 1,
+    reason: "81 = 3^4 ആയതിനാൽ 2x = 4 -> x = 2."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the sum of interior angles of a pentagon?",
+    opts: ["360°", "540°", "720°", "900°"],
+    ans: 1,
+    reason: "n വശങ്ങളുള്ള ബഹുഭുജത്തിന്റെ ആന്തരിക കോണുകളുടെ തുക (n - 2) × 180°. ഇവിടെ (5 - 2) × 180° = 540°."
+           }
+    
+  
+  
+  
+  
     
 ];
       
