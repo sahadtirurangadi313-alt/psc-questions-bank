@@ -230,6 +230,126 @@ window.EXTERNAL_QUESTIONS = [
     opts: ["ഇവാൻ പാവ്ലോവ്", "തോൺഡൈക്ക്", "മാസ്ലോ", "ബ്രൂണർ"],
     ans: 0,
     reason: "ക്ലാസിക്കൽ കണ്ടീഷനിംഗ് സിദ്ധാന്തം അവതരിപ്പിച്ചത് ഇവാൻ പാവ്ലോവാണ്."
-  }
+  },  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the value of tan(45°)?",
+    opts: ["0", "1", "√3", "1/√3"],
+    ans: 1,
+    reason: "45°-ൽ sin(45°) = cos(45°) = 1/√2 ആയതിനാൽ tan(45°) = sin(45°)/cos(45°) = 1."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "If the roots of x^2 - 5x + k = 0 are equal, what is the value of k?",
+    opts: ["25/4", "5/2", "-25/4", "10"],
+    ans: 0,
+    reason: "മൂലങ്ങൾ തുല്യമാകാൻ discriminant (b^2 - 4ac) = 0 ആയിരിക്കണം. (-5)^2 - 4(1)(k) = 0 -> 25 - 4k = 0 -> k = 25/4."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the area of a circle with radius r?",
+    opts: ["2πr", "πr^2", "πd", "1/2 πr^2"],
+    ans: 1,
+    reason: "ആരം r ആയ വൃത്തത്തിന്റെ പരപ്പളവ് πr^2 ആണ്. (2πr എന്നത് ചുറ്റളവാണ്)."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the derivative of e^(3x) with respect to x?",
+    opts: ["e^(3x)", "3e^(3x)", "3xe^(2x)", "e^(3x)/3"],
+    ans: 1,
+    reason: "d/dx [e^(ax)] = a e^(ax) എന്ന നിയമപ്രകാരം d/dx [e^(3x)] = 3e^(3x)."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "How many diagonals does a regular hexagon have?",
+    opts: ["6", "9", "12", "15"],
+    ans: 1,
+    reason: "n വശങ്ങളുള്ള ബഹുഭുജത്തിന്റെ വികർണ്ണങ്ങളുടെ എണ്ണം n(n-3)/2 ആണ്. ഇവിടെ n = 6: 6 × 3 / 2 = 9."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the value of i^2 in complex numbers?",
+    opts: ["1", "-1", "i", "-i"],
+    ans: 1,
+    reason: "സങ്കീർണ്ണ സംഖ്യകളിൽ (complex numbers) i = √(-1) ആയതിനാൽ i^2 = -1."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the median of the data set 3, 7, 9, 12, 15?",
+    opts: ["7", "9", "10", "12"],
+    ans: 1,
+    reason: "ആരോഹണക്രമത്തിൽ ക്രമീകരിച്ച 5 സംഖ്യകളുടെ നടുവിലെ സംഖ്യ (3-ാമത്തേത്) 9 ആണ്."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "In a right-angled triangle, if the hypotenuse is 13 and one leg is 5, what is the other leg?",
+    opts: ["8", "10", "12", "14"],
+    ans: 2,
+    reason: "പൈതഗോറസ് സിദ്ധാന്തപ്രകാരം: √(13^2 - 5^2) = √(169 - 25) = √144 = 12."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the sum of interior angles of a triangle?",
+    opts: ["90°", "180°", "270°", "360°"],
+    ans: 1,
+    reason: "ഏതൊരു ത്രികോണത്തിന്റെയും ആന്തരിക കോണുകളുടെ തുക എപ്പോഴും 180° ആണ്."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the value of lim(x -> 0) [sin(x)/x]?",
+    opts: ["0", "1", "∞", "-1"],
+    ans: 1,
+    reason: "കാൽക്കുലസിലെ അടിസ്ഥാന ലിമിറ്റ് ഫലമാണ് lim(x -> 0) [sin(x)/x] = 1 (x റേഡിയനിൽ ആയിരിക്കുമ്പോൾ)."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "If A and B are disjoint events, what is P(A ∩ B)?",
+    opts: ["P(A) + P(B)", "0", "1", "P(A) · P(B)"],
+    ans: 1,
+    reason: "പരസ്പരം ഒഴിവാക്കുന്ന (disjoint / mutually exclusive) സംഭവങ്ങൾക്ക് പൊതുവായ ഫലങ്ങൾ ഇല്ലാത്തതിനാൽ P(A ∩ B) = 0."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the LCM of 15 and 20?",
+    opts: ["5", "30", "60", "300"],
+    ans: 2,
+    reason: "15 = 3 × 5, 20 = 2^2 × 5. ഇവയുടെ ലസാഗു (LCM) = 2^2 × 3 × 5 = 60."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the HCF (GCD) of 24 and 36?",
+    opts: ["6", "12", "18", "72"],
+    ans: 1,
+    reason: "24-ന്റെയും 36-ന്റെയും ഏറ്റവും വലിയ പൊതുഘടകം (HCF) 12 ആണ്."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "If log_a(1) is evaluated for any valid base a > 0, a ≠ 1, the value is:",
+    opts: ["a", "1", "0", "Undefined"],
+    ans: 2,
+    reason: "ഏത് സാധുവായ ബേസിലും log_a(1) = 0 ആണ്, കാരണം a^0 = 1."
+  },
+  {
+    exam: "HSA",
+    sub: "HSA - Mathematics",
+    q: "What is the volume of a cube of side 'a'?",
+    opts: ["4a^2", "6a^2", "a^3", "2a^3"],
+    ans: 2,
+    reason: "വശം 'a' ആയ സമചതുരക്കട്ടയുടെ (cube) വ്യാപ്തം (volume) a^3 ആണ്."
+    }
+    
 ];
       
