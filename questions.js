@@ -1454,5 +1454,393 @@ window.EXTERNAL_QUESTIONS = [
         reason: `ശരാശരി (Mean) = (${a} + ${b}) / 2 = ${a + b} / 2 = ${avg}.`
       };
     }
+  },
+    {
+    cases: [[15,3],[20,4],[25,5],[30,6],[18,3],[40,8],[24,4],[35,7],[50,10],[12,2]],
+    build: ([days, workers]) => {
+      const ans = days * workers;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `If ${workers} workers can complete a task in ${days} days, how many days will 1 worker take working at the same rate?`,
+        opts: [String(ans), String(days / workers), String(days + workers), String(ans + days)],
+        ans: 0,
+        reason: `ഒരാൾക്ക് പണി പൂർത്തിയാക്കാൻ വേണ്ട സമയം = ${days} × ${workers} = ${ans} ദിവസം.`
+      };
+    }
+  },
+  {
+    cases: [[6,3],[8,4],[10,5],[12,6],[9,3],[15,5],[14,7],[16,4],[18,6],[20,5]],
+    build: ([days, workers]) => {
+      const totalWork = days * workers;
+      const newDays = totalWork / (workers * 2);
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `${workers} men can finish a work in ${days} days. In how many days will ${workers * 2} men finish the same work?`,
+        opts: [String(days * 2), String(newDays), String(days + 2), String(newDays * 2)],
+        ans: 1,
+        reason: `ആൾക്കാരുടെ എണ്ണം ഇരട്ടിയാകുമ്പോൾ സമയം പകുതിയാകും: ${days} / 2 = ${newDays} ദിവസം.`
+      };
+    }
+  },
+  {
+    cases: [[2,3,4],[3,4,5],[4,5,6],[1,2,3],[5,6,7],[2,4,6],[3,5,7],[1,3,5],[6,7,8],[4,6,8]],
+    build: ([a, b, c]) => {
+      const val = a * b + b * c + c * a;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `If a = ${a}, b = ${b}, and c = ${c}, find the value of ab + bc + ca.`,
+        opts: [String(val - c), String(val), String(a + b + c), String(val + a)],
+        ans: 1,
+        reason: `ab + bc + ca = (${a}×${b}) + (${b}×${c}) + (${c}×${a}) = ${a*b} + ${b*c} + ${c*a} = ${val}.`
+      };
+    }
+  },
+  {
+    cases: [[5,3],[7,2],[8,5],[9,4],[10,6],[6,2],[11,3],[12,7],[4,1],[13,5]],
+    build: ([a, b]) => {
+      const ans = (a + b) * (a - b);
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `Evaluate (${a} + ${b})(${a} - ${b}) using algebraic identities.`,
+        opts: [String(a*a + b*b), String(ans), String(a - b), String(2 * (a + b))],
+        ans: 1,
+        reason: `(x + y)(x - y) = x^2 - y^2 ആയതിനാൽ ${a}^2 - ${b}^2 = ${a*a} - ${b*b} = ${ans}.`
+      };
+    }
+  },
+  {
+    cases: [[3,2],[4,1],[5,3],[2,4],[6,2],[7,1],[8,3],[5,2],[4,3],[9,2]],
+    build: ([x, y]) => {
+      const ans = x*x + 2*x*y + y*y;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `Find the value of (${x} + ${y})^2.`,
+        opts: [String(ans), String(x*x + y*y), String(ans - 2*x*y), String(2*(x + y))],
+        ans: 0,
+        reason: `(${x} + ${y})^2 = ${x}^2 + 2(${x})(${y}) + ${y}^2 = ${x*x} + ${2*x*y} + ${y*y} = ${ans}.`
+      };
+    }
+  },
+  {
+    cases: [[6,2],[8,3],[10,4],[7,2],[9,5],[11,4],[12,3],[5,1],[13,6],[10,2]],
+    build: ([x, y]) => {
+      const ans = x*x - 2*x*y + y*y;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `Find the value of (${x} - ${y})^2.`,
+        opts: [String(x*x - y*y), String(ans), String(x*x + y*y), String(ans + 2*y*y)],
+        ans: 1,
+        reason: `(${x} - ${y})^2 = ${x}^2 - 2(${x})(${y}) + ${y}^2 = ${x*x} - ${2*x*y} + ${y*y} = ${ans}.`
+      };
+    }
+  },
+  {
+    cases: [[2,3],[3,1],[1,4],[4,2],[2,5],[5,1],[3,2],[1,6],[4,1],[2,4]],
+    build: ([x, y]) => {
+      const ans = x*x*x + 3*x*x*y + 3*x*y*y + y*y*y;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `Evaluate (${x} + ${y})^3.`,
+        opts: [String(x*x*x + y*y*y), String(ans), String(3*(x + y)), String(ans - x*y)],
+        ans: 1,
+        reason: `(${x} + ${y})^3 = ${x}^3 + 3(${x}^2)(${y}) + 3(${x})(${y}^2) + ${y}^3 = ${ans}.`
+      };
+    }
+  },
+  {
+    cases: [[4,1],[5,2],[6,3],[7,4],[8,5],[5,1],[6,2],[9,4],[7,2],[8,3]],
+    build: ([x, y]) => {
+      const ans = x*x*x - 3*x*x*y + 3*x*y*y - y*y*y;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `Evaluate (${x} - ${y})^3.`,
+        opts: [String(ans), String(x*x*x - y*y*y), String(ans + y*y*y), String(3*(x - y))],
+        ans: 0,
+        reason: `(${x} - ${y})^3 = ${x}^3 - 3(${x}^2)(${y}) + 3(${x})(${y}^2) - ${y}^3 = ${ans}.`
+      };
+    }
+  },
+  {
+    cases: [[2,3,5],[3,4,7],[1,5,9],[4,2,10],[5,3,13],[2,6,14],[3,7,18],[6,4,22],[2,8,18],[5,5,25]],
+    build: ([a, d, l]) => {
+      const n = ((l - a) / d) + 1;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `In an AP with first term a = ${a}, common difference d = ${d}, and last term l = ${l}, how many terms (n) are there?`,
+        opts: [String(n - 1), String(n), String(n + 1), String((l - a) / d)],
+        ans: 1,
+        reason: `l = a + (n - 1)d => n = ((${l} - ${a}) / ${d}) + 1 = ${n}.`
+      };
+    }
+  },
+  {
+    cases: [[3,4],[5,6],[7,8],[9,10],[11,12],[13,14],[15,16],[2,4],[6,8],[10,12]],
+    build: ([a, b]) => {
+      const c = Math.sqrt(a*a + b*b).toFixed(2);
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `Find the diagonal of a rectangle of length ${a} cm and breadth ${b} cm (up to 2 decimal places).`,
+        opts: [String(c), String(a + b), String((a*a + b*b)), String(2*(a + b))],
+        ans: 0,
+        reason: `ചതുരത്തിന്റെ വികർണ്ണം = √(${a}^2 + ${b}^2) = √(${a*a + b*b}) ≈ ${c} cm.`
+      };
+    }
+  },
+    {
+    cases: [[2,3,4],[3,4,5],[4,5,6],[5,6,7],[6,7,8],[7,8,9],[8,9,10],[1,2,3],[3,5,7],[2,4,6]],
+    build: ([a, b, c]) => {
+      const sum = a + b + c;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `The angles of a triangle are in the ratio ${a}:${b}:${c}. What is the largest angle?`,
+        opts: [`${Math.round((c / sum) * 180)}°`, `${Math.round((b / sum) * 180)}°`, `${Math.round((a / sum) * 180)}°`, "90°"],
+        ans: 0,
+        reason: `ത്രികോണത്തിന്റെ ആന്തരിക കോണുകളുടെ തുക 180° ആണ്. ഏറ്റവും വലിയ കോൺ = (${c}/${sum}) × 180° = ${Math.round((c / sum) * 180)}°.`
+      };
+    }
+  },
+  {
+    cases: [[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12]],
+    build: ([a, b]) => {
+      const ans = (a + b) * (a + b);
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `Find the value of ${a}^2 + 2(${a})(${b}) + ${b}^2.`,
+        opts: [String(a*a + b*b), String(ans), String(2*(a + b)), String(ans - a*b)],
+        ans: 1,
+        reason: `a^2 + 2ab + b^2 = (a + b)^2 = (${a} + ${b})^2 = ${a + b}^2 = ${ans}.`
+      };
+    }
+  },
+  {
+    cases: [[5,2],[6,3],[7,4],[8,5],[9,6],[10,7],[12,8],[15,9],[11,5],[14,6]],
+    build: ([a, b]) => {
+      const ans = (a - b) * (a - b);
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `Find the value of ${a}^2 - 2(${a})(${b}) + ${b}^2.`,
+        opts: [String(ans), String(a*a - b*b), String(a*a + b*b), String(ans + 2*a*b)],
+        ans: 0,
+        reason: `a^2 - 2ab + b^2 = (a - b)^2 = (${a} - ${b})^2 = ${a - b}^2 = ${ans}.`
+      };
+    }
+  },
+  {
+    cases: [[4,2],[6,3],[8,4],[10,5],[12,6],[14,7],[16,8],[18,9],[20,10],[9,3]],
+    build: ([r, h]) => {
+      const vol = r * r * h;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `What is the volume of a cylinder of radius ${r} cm and height ${h} cm (in terms of π)?`,
+        opts: [`${r*h}π cm³`, `${vol}π cm³`, `${2*r*h}π cm³`, `${(vol/3).toFixed(1)}π cm³`],
+        ans: 1,
+        reason: `സിലിണ്ടറിന്റെ വ്യാപ്തം = πr^2h = π(${r}^2)(${h}) = ${vol}π cm³.`
+      };
+    }
+  },
+  {
+    cases: [[3,4],[6,8],[5,12],[8,15],[7,24],[9,12],[12,16],[15,20],[4,3],[10,24]],
+    build: ([r, h]) => {
+      const l = Math.sqrt(r*r + h*h);
+      const csa = r * l;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `A cone has base radius ${r} cm and height ${h} cm. What is its curved surface area (in terms of π)?`,
+        opts: [`${csa}π cm²`, `${r*h}π cm²`, `${r*r}π cm²`, `${csa + r*r}π cm²`],
+        ans: 0,
+        reason: `ചരിവുയരം l = √(${r}^2 + ${h}^2) = ${l} cm. വക്രതലം (CSA) = πrl = ${r} × ${l}π = ${csa}π cm².`
+      };
+    }
+  },
+  {
+    cases: [[1,2],[2,3],[3,4],[4,5],[5,6],[1,3],[2,5],[3,5],[4,9],[5,9]],
+    build: ([num, den]) => {
+      const p = num / den;
+      const comp = (1 - p).toFixed(2);
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `If the probability of an event E happening is ${num}/${den}, what is P(not E) rounded to 2 decimal places?`,
+        opts: [String(p.toFixed(2)), String(comp), "1.00", "0.00"],
+        ans: 1,
+        reason: `P(not E) = 1 - P(E) = 1 - (${num}/${den}) ≈ ${comp}.`
+      };
+    }
+  },
+  {
+    cases: [[2,4,6],[3,6,9],[4,8,12],[5,10,15],[6,12,18],[7,14,21],[8,16,24],[9,18,27],[10,20,30],[12,24,36]],
+    build: ([a, b, c]) => {
+      const avg = (a + b + c) / 3;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `Find the mean of ${a}, ${b}, and ${c}.`,
+        opts: [String(avg + 2), String(avg), String(a + b + c), String(avg - 1)],
+        ans: 1,
+        reason: `Mean = (${a} + ${b} + ${c}) / 3 = ${a + b + c} / 3 = ${avg}.`
+      };
+    }
+  },
+  {
+    cases: [[2,3],[3,5],[4,7],[5,9],[6,11],[7,13],[8,15],[9,17],[10,19],[12,23]],
+    build: ([a, b]) => {
+      const diff = b - a;
+      const nextTerm = b + diff;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `In an arithmetic sequence starting with ${a}, ${b}, ..., what is the third term?`,
+        opts: [String(nextTerm), String(b + a), String(b * 2), String(nextTerm - 1)],
+        ans: 0,
+        reason: `പൊതുവ്യത്യാസം d = ${b} - ${a} = ${diff}. മൂന്നാം പദം = ${b} + ${diff} = ${nextTerm}.`
+      };
+    }
+  },
+  {
+    cases: [[2,6],[3,12],[4,20],[5,30],[6,42],[7,56],[8,72],[9,90],[10,110],[1,2]],
+    build: ([a, b]) => {
+      const r = b / a;
+      const t3 = b * r;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `In a geometric progression with first term ${a} and second term ${b}, what is the third term?`,
+        opts: [String(b + r), String(t3), String(a * r), String(t3 + a)],
+        ans: 1,
+        reason: `പൊതുഅംശബന്ധം r = ${b} / ${a} = ${r}. മൂന്നാം പദം = ${b} × ${r} = ${t3}.`
+      };
+    }
+  },
+  {
+    cases: [[30,60],[45,45],[30,90],[60,60],[20,70],[35,55],[40,50],[25,65],[15,75],[50,40]],
+    build: ([a, b]) => {
+      const third = 180 - (a + b);
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `Two angles of a triangle measure ${a}° and ${b}°. Find the measure of the third angle.`,
+        opts: [String(third) + "°", String(180 - a) + "°", String(a + b) + "°", String(90 - a) + "°"],
+        ans: 0,
+        reason: `മൂന്നാമത്തെ കോൺ = 180° - (${a}° + ${b}°) = 180° - ${a + b}° = ${third}°. `
+      };
+    }
+  },
+    {
+    cases: [[5,12,13],[6,8,10],[8,15,17],[7,24,25],[9,12,15],[12,16,20],[15,20,25],[20,21,29],[10,24,26],[9,40,41]],
+    build: ([a, b, h]) => ({
+      exam: "HSA", sub: "HSA - Mathematics",
+      q: `In a right triangle with perpendicular ${a}, base ${b}, and hypotenuse ${h}, what is sin(θ) (where θ is opposite to side ${a})?`,
+      opts: [`${a}/${h}`, `${b}/${h}`, `${a}/${b}`, `${b}/${a}`],
+      ans: 0,
+      reason: `sin(θ) = Opposite / Hypotenuse = ${a}/${h}.`
+    })
+  },
+  {
+    cases: [[5,12,13],[6,8,10],[8,15,17],[7,24,25],[9,12,15],[12,16,20],[15,20,25],[20,21,29],[10,24,26],[9,40,41]],
+    build: ([a, b, h]) => ({
+      exam: "HSA", sub: "HSA - Mathematics",
+      q: `In a right triangle with opposite side ${a}, adjacent side ${b}, and hypotenuse ${h}, what is cos(θ)?`,
+      opts: [`${a}/${h}`, `${b}/${h}`, `${a}/${b}`, `${h}/${b}`],
+      ans: 1,
+      reason: `cos(θ) = Adjacent / Hypotenuse = ${b}/${h}.`
+    })
+  },
+  {
+    cases: [[5,12,13],[6,8,10],[8,15,17],[7,24,25],[9,12,15],[12,16,20],[15,20,25],[20,21,29],[10,24,26],[9,40,41]],
+    build: ([a, b, h]) => ({
+      exam: "HSA", sub: "HSA - Mathematics",
+      q: `In a right triangle with opposite side ${a} and adjacent side ${b}, what is tan(θ)?`,
+      opts: [`${b}/${a}`, `${a}/${b}`, `${a}/${h}`, `${b}/${h}`],
+      ans: 1,
+      reason: `tan(θ) = Opposite / Adjacent = ${a}/${b}.`
+    })
+  },
+  {
+    cases: [[2,3,4],[3,4,5],[1,2,3],[4,5,6],[2,5,7],[3,6,9],[5,6,11],[1,4,5],[2,7,9],[4,7,11]],
+    build: ([x, a, b]) => {
+      const val = x + a + b;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `If x = ${x}, find the value of (x + ${a}) + (x + ${b}) - x.`,
+        opts: [String(val), String(val - x), String(a + b), String(val + a)],
+        ans: 0,
+        reason: `(${x} + ${a}) + (${x} + ${b}) - ${x} = ${x + a} + ${x + b} - ${x} = ${val}.`
+      };
+    }
+  },
+  {
+    cases: [[2,4],[3,9],[4,16],[5,25],[6,36],[7,49],[8,64],[9,81],[10,100],[12,144]],
+    build: ([x, x2]) => {
+      const ans = x2 + 2 * x + 1;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `If x = ${x}, what is the value of x^2 + 2x + 1?`,
+        opts: [String(x2 + 1), String(ans), String((x + 1) * x), String(ans - 1)],
+        ans: 1,
+        reason: `x^2 + 2x + 1 = (x + 1)^2 = (${x} + 1)^2 = ${x + 1}^2 = ${ans}.`
+      };
+    }
+  },
+  {
+    cases: [[3,1],[4,2],[5,3],[6,4],[7,5],[8,6],[9,7],[10,8],[12,10],[15,13]],
+    build: ([x, k]) => {
+      const ans = x * x - k * k;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `Find the value of (${x} + ${k})(${x} - ${k}).`,
+        opts: [String(ans), String(x*x + k*k), String(2*x), String(ans + 2*k)],
+        ans: 0,
+        reason: `(a + b)(a - b) = a^2 - b^2 ആയതിനാൽ ${x}^2 - ${k}^2 = ${x*x} - ${k*k} = ${ans}.`
+      };
+    }
+  },
+  {
+    cases: [[2,3],[3,2],[4,2],[5,2],[3,3],[2,4],[6,2],[4,3],[5,3],[7,2]],
+    build: ([a, n]) => {
+      const ans = Math.pow(a, n + 1);
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `Simplify ${a}^${n} × ${a}^1.`,
+        opts: [String(Math.pow(a, n)), String(ans), String(a * (n + 1)), String(ans / a)],
+        ans: 1,
+        reason: `a^m × a^n = a^(m+n) ആയതിനാൽ ${a}^${n} × ${a}^1 = ${a}^${n + 1} = ${ans}.`
+      };
+    }
+  },
+  {
+    cases: [[2,5,2],[3,4,1],[4,6,3],[5,5,2],[2,7,4],[3,6,2],[6,5,2],[4,8,5],[5,7,3],[7,4,2]],
+    build: ([a, m, n]) => {
+      const exp = m - n;
+      const ans = Math.pow(a, exp);
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `Evaluate (${a}^${m}) / (${a}^${n}).`,
+        opts: [String(ans), String(Math.pow(a, m + n)), String(ans * a), String(m - n)],
+        ans: 0,
+        reason: `a^m / a^n = a^(m-n) ആയതിനാൽ ${a}^(${m}-${n}) = ${a}^${exp} = ${ans}.`
+      };
+    }
+  },
+  {
+    cases: [[2,3],[3,2],[4,2],[2,4],[5,2],[3,3],[2,5],[6,2],[4,3],[10,2]],
+    build: ([a, n]) => {
+      const ans = Math.pow(a, n);
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `What is the value of (${a}^1)^${n}?`,
+        opts: [String(a), String(ans), String(ans + 1), String(a * n)],
+        ans: 1,
+        reason: `(a^m)^n = a^(mn) ആയതിനാൽ (${a}^1)^${n} = ${a}^${n} = ${ans}.`
+      };
+    }
+  },
+  {
+    cases: [[4,2],[6,3],[8,4],[10,5],[12,6],[14,7],[16,8],[18,9],[20,10],[24,12]],
+    build: ([d, r]) => {
+      const c = 2 * r;
+      return {
+        exam: "HSA", sub: "HSA - Mathematics",
+        q: `If the radius of a circle is ${r} cm, what is its diameter?`,
+        opts: [String(r), String(c), String(r * r), String(c + 2)],
+        ans: 1,
+        reason: `വൃത്തത്തിന്റെ വ്യാസം (Diameter) = 2 × ആരം = 2 × ${r} = ${c} cm.`
+      };
+    }
   }
 ];
+  
